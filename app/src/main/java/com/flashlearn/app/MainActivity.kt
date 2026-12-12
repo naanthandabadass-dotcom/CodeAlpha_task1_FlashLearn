@@ -26,6 +26,7 @@ import com.flashlearn.app.data.FlashcardDatabase
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import androidx.compose.material3.ExperimentalMaterial3Api
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -56,7 +57,7 @@ class FlashcardViewModel(private val dao: com.flashlearn.app.data.FlashcardDao) 
 }
 
 private enum class Page { HOME, STUDY, MANAGE, FORM }
-
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun FlashLearnApp(vm: FlashcardViewModel) {
     var darkMode by remember { mutableStateOf(false) }
@@ -186,7 +187,11 @@ private fun HomeScreen(count: Int, onStudy: () -> Unit, onManage: () -> Unit, on
         }
         Card {
             Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
-                Icon(Icons.Default.OfflineBolt, tint = MaterialTheme.colorScheme.primary)
+                Icon(
+                    imageVector = Icons.Default.OfflineBolt,
+                    contentDescription = "Works offline",
+                    tint = MaterialTheme.colorScheme.primary
+                )
                 Spacer(Modifier.width(12.dp))
                 Column {
                     Text("Works offline", fontWeight = FontWeight.SemiBold)
