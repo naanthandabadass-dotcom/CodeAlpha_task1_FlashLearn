@@ -3,9 +3,11 @@ name: FlashLearn Android Build
 
 on:
   push:
-    branches: [ "main" ]
+    branches:
+      - main
   pull_request:
-    branches: [ "main" ]
+    branches:
+      - main
   workflow_dispatch:
 
 permissions:
@@ -28,10 +30,11 @@ jobs:
 
       - name: Set up Android SDK
         uses: android-actions/setup-android@v4
-        with:
-    packages: platform-tools
 
-     - name: Grant Gradle permission
+      - name: Install Android SDK packages
+        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+
+      - name: Grant Gradle permission
         run: chmod +x gradlew
 
       - name: Build Debug APK
